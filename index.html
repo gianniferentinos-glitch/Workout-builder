@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TTW — Player Intake → Workout</title>
+<style>
+:root{
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-voice:Georgia,"Times New Roman",serif;
+  --surface-0:#ffffff; --surface-1:#faf8f2; --cream:#f6f5f1;
+  --border:#e2e0d6; --border-strong:#c9c6ba;
+  --text-primary:#1a1a18; --text-secondary:#56544c; --text-muted:#8a8780;
+  --purple:#4a3f9e; --purple-soft:#eeedfe; --gold:#b8860b; --gold-soft:#fdf6e3;
+  --q1:#1d4ed8; --q2:#b45309; --ht:#374151; --q3:#991b1b; --q4:#6d28d9;
+  --radius:12px; --court:#7a5230;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-sans); color:var(--text-primary);
+  background:
+    radial-gradient(circle at 50% -10%, rgba(122,82,48,.10), transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 38px, rgba(122,82,48,.04) 38px 39px),
+    var(--cream);
+  line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.brand .logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--purple),#2f2870);
+  color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;letter-spacing:.02em}
+.brand h1{font-size:19px;margin:0;font-weight:800}
+.tagline{color:var(--text-secondary);font-size:14px;margin:2px 0 22px}
+.tagline b{color:var(--purple)}
+.card{background:var(--surface-0);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 16px 18px;margin:0 0 16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin:0 0 12px}
+.sec-h .n{font-size:11px;font-weight:800;color:#fff;background:var(--purple);border-radius:6px;
+  padding:2px 7px;letter-spacing:.04em}
+.sec-h h2{font-size:15px;margin:0;font-weight:800}
+.sec-h .why{font-size:12px;color:var(--text-muted);margin-left:auto;font-style:italic}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid.three{grid-template-columns:1fr 1fr 1fr}
+@media(max-width:560px){.grid,.grid.three{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin:0 0 4px;letter-spacing:.01em}
+label .hint{font-weight:500;color:var(--text-muted);font-style:italic}
+input,select,textarea{width:100%;font-family:inherit;font-size:14px;color:var(--text-primary);
+  background:var(--surface-1);border:1px solid var(--border-strong);border-radius:9px;padding:9px 10px}
+textarea{min-height:58px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--purple);outline-offset:-1px;background:#fff}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.loop-row{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;align-items:center;
+  padding:8px 0;border-bottom:1px dashed var(--border)}
+.loop-row:last-child{border-bottom:0}
+.loop-row .lbl{font-size:13px}.loop-row .lbl b{display:block;font-size:11px;color:var(--purple);letter-spacing:.03em}
+.hintbox{background:var(--gold-soft);border-left:3px solid var(--gold);border-radius:8px;
+  padding:9px 11px;font-size:12.5px;color:#6b5300;margin:2px 0 14px}
+.build{width:100%;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--purple),#2f2870);
+  border:0;border-radius:12px;padding:15px;cursor:pointer;letter-spacing:.01em;margin-top:2px}
+.build:active{transform:translateY(1px)}
+.build[disabled]{opacity:.6;cursor:default}
+.mini{background:none;border:1px solid var(--border-strong);border-radius:9px;padding:9px 12px;
+  font-size:13px;font-weight:700;color:var(--text-secondary);cursor:pointer}
+.actions{display:flex;gap:10px;align-items:center;margin-top:12px}
+#out{margin-top:22px}
+.out-card{background:var(--surface-0);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.out-head{padding:14px 16px;background:linear-gradient(135deg,#1a1730,#2f2870);color:#fff}
+.out-head .k{font-size:11px;text-transform:uppercase;letter-spacing:.08em;opacity:.75;font-weight:700}
+.out-head h3{margin:2px 0 0;font-size:17px}
+.out-body{padding:6px 16px 18px}
+.wline{padding:9px 0;border-bottom:1px solid var(--border);font-size:14px;white-space:pre-wrap}
+.wline:last-child{border-bottom:0}
+.wline.qh{font-weight:800;font-size:14px;margin-top:6px;padding-left:10px;border-left:4px solid var(--border)}
+.qh.Q1{border-color:var(--q1);color:var(--q1)} .qh.Q2{border-color:var(--q2);color:var(--q2)}
+.qh.HALF,.qh.Halftime{border-color:var(--ht);color:var(--ht)} .qh.Q3{border-color:var(--q3);color:var(--q3)}
+.qh.Q4{border-color:var(--q4);color:var(--q4)}
+.wline.root{background:var(--purple-soft);border-radius:8px;padding:11px 12px;border-bottom:0;font-weight:600;color:#2f2870}
+.wline.why{background:#f0fdf4;border-radius:8px;padding:9px 12px;border-bottom:0;color:#15803d;font-size:13px;margin-top:6px}
+.spin{display:inline-block;width:15px;height:15px;border:2px solid #fff;border-top-color:transparent;
+  border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{background:#fef2f2;border:1px solid #f3c9c9;color:#9b2c2c;border-radius:10px;padding:12px 14px;font-size:13px}
+.foot{text-align:center;color:var(--text-muted);font-size:11.5px;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="logo">TTW</div><h1>Player Intake → Workout</h1></div>
+  <p class="tagline">Answer the read, and the app diagnoses the root and builds a base-first <b>Q1–Q4</b> session from the real drill library. This is the front door to the Forge.</p>
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="sec-h"><span class="n">1</span><h2>The Player</h2><span class="why">the filters</span></div>
+    <div class="grid">
+      <div class="field"><label>Name</label><input id="name" placeholder="Stathis"></div>
+      <div class="field"><label>Age</label><input id="age" type="number" placeholder="15"></div>
+    </div>
+    <div class="grid three">
+      <div class="field"><label>Height</label><input id="height" placeholder="1.93m"></div>
+      <div class="field"><label>Position</label><select id="pos"><option>Guard</option><option>Wing</option><option>Big</option></select></div>
+      <div class="field"><label>Level</label><select id="level"><option>Foundational</option><option selected>Developing</option><option>Pro</option></select></div>
+    </div>
+    <div class="hintbox"><b>Level = an entry floor, not a talent grade.</b> Foundational = still building the base. Developing = has a base and a roughly repeatable shot, building the bag. Pro = pro-track: real handle, repeatable jumper, athletic tools.</div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="sec-h"><span class="n">2</span><h2>The Real WHY</h2><span class="why">comes before development</span></div>
+    <div class="field"><label>Why do they play? What lights them up?</label><textarea id="why"></textarea></div>
+    <div class="field"><label>Where's the burnout risk? <span class="hint">what could make them start to hate it</span></label><textarea id="burnout"></textarea></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="sec-h"><span class="n">3</span><h2>Diagnose the Root</h2><span class="why">the Loop, backwards</span></div>
+    <div class="field"><label>The problem as stated <span class="hint">what the player / coach / parents think is wrong — messy is fine</span></label><textarea id="problem" placeholder="e.g. inconsistent jumper AND a stiff handle that can't beat a man"></textarea></div>
+    <div class="hintbox">Walk the Loop <b>backwards</b> — a "no / shaky" at any step points at the root. Four are skill, one is will.</div>
+    <div class="loop-row"><span class="lbl"><b>PERCEIVE</b>Does he read the game — see the play before he moves?</span>
+      <select id="lp_perceive"><option value="">—</option><option>Yes, reads it</option><option>Shaky</option><option>No — misreads</option></select></div>
+    <div class="loop-row"><span class="lbl"><b>DECIDE</b>Are his choices right — shot / pass / counter?</span>
+      <select id="lp_decide"><option value="">—</option><option>Yes, good choices</option><option>Shaky</option><option>No — bad decisions</option></select></div>
+    <div class="loop-row"><span class="lbl"><b>PREPARE</b>Is the body ready — base + footwork before the catch?</span>
+      <select id="lp_prepare"><option value="">—</option><option>Yes, base is set</option><option>Shaky</option><option>No — base won't hold</option></select></div>
+    <div class="loop-row"><span class="lbl"><b>EXECUTE</b>Are the mechanics clean?</span>
+      <select id="lp_execute"><option value="">—</option><option>Yes, clean</option><option>Shaky</option><option>No — mechanics break</option></select></div>
+    <div class="loop-row"><span class="lbl"><b>FOCUS</b>Does his will hold — or does he quit at a predictable spot?</span>
+      <select id="lp_focus"><option value="">—</option><option>Holds</option><option>Fades late</option><option>No — quits</option></select></div>
+    <div class="field" style="margin-top:12px"><label>If you already know the root, name it <span class="hint">otherwise leave blank and let TTW call it</span></label><input id="root" placeholder="e.g. a lower body that won't sink into a repeatable base"></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="sec-h"><span class="n">4</span><h2>The 3 Focuses</h2><span class="why">what this block trains</span></div>
+    <div class="grid three">
+      <div class="field"><label>Focus 1</label><input id="f1" placeholder="3pt / mid shooting"></div>
+      <div class="field"><label>Focus 2</label><input id="f2" placeholder="ball handling / movement"></div>
+      <div class="field"><label>Focus 3</label><input id="f3" placeholder="using contact"></div>
+    </div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="sec-h"><span class="n">5</span><h2>Logistics</h2><span class="why">so the workout is real</span></div>
+    <div class="grid three">
+      <div class="field"><label>Minutes of real work</label><input id="mins" type="number" placeholder="90"></div>
+      <div class="field"><label>Who's there?</label><select id="players"><option>Solo (coach only)</option><option>+1 partner</option><option>Small group</option></select></div>
+      <div class="field"><label>Sessions / week</label><input id="perweek" type="number" placeholder="4"></div>
+    </div>
+    <div class="field"><label>Equipment on hand <span class="hint">cones, extra balls, pad/stick, tennis ball, chairs…</span></label><input id="equip" placeholder="rim, cones, 2 balls, pad"></div>
+    <div class="field"><label>Anything that limits the work? <span class="hint">injury, court access, maturity</span></label><input id="limits" placeholder=""></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="sec-h"><span class="n">6</span><h2>Baseline · The Survival Test</h2><span class="why">≤ 1 per quarter</span></div>
+    <div class="field"><label>The number to log fresh (Q1) and re-test tired (Q4)</label>
+      <select id="baseline">
+        <option>Let TTW pick from the focuses</option>
+        <option>Tween Burnout (handle)</option>
+        <option>The Mikan Drill (finishing)</option>
+        <option>1-Minute Spot-Up Threes (shooting)</option>
+        <option>4 Minute Shooting (shooting)</option>
+        <option>100 Point Drill (shooting)</option>
+        <option>Fresh FT% → Tired FT%</option>
+      </select></div>
+  </div>
+
+  <button class="build" id="buildBtn" onclick="build()">Build the workout →</button>
+  <div class="actions"><button class="mini" onclick="copyBrief()">Copy the brief (no AI)</button>
+    <span style="font-size:12px;color:var(--text-muted)">use this if you'd rather paste the intake into any AI</span></div>
+
+  <div id="out"></div>
+
+  <p class="foot">TTW diagnostician · pulls only from the locked drill library · base-first · Q1 Handle&amp;Brain · Q2 Finish&amp;Contact · Q3 Live · Q4 Shooting-under-fatigue<br>Deployed on Netlify · workout built through the Netlify AI Gateway (Claude Sonnet 4.6).</p>
+</div>
+
+<script>
+const LIB = [{"n":"Same-Place Pound (knee level)","f":"BH","q":1,"l":"Foundational","pos":"All","pr":"Loose, high, sloppy dribble — ball and body aren't separated, so a defender can dig it out","cue":"Sink into the hips — ball on the spot, body moves free","ch":false},{"n":"Joke Cross Series","f":"BH","q":1,"l":"Foundational/Developing/Developing/Pro","pos":"All","pr":"Slow hands — the crossover is too big and slow, giving the defender time to react and dig.","cue":"Fingertips, not palm. Fast as you can.","ch":false},{"n":"Tennis-Ball Toss & Snatch Down","f":"BH","q":1,"l":"Foundational","pos":"All","pr":"The off-hand doesn't protect and the eyes drop to the ball — a reaching defender strips it","cue":"Snatch it down, protect with the off-hand.","ch":false},{"n":"Tennis-Ball Toss & Snatch, Eyes Up","f":"BH","q":1,"l":"Developing","pos":"All","pr":"Eyes glued to the ball — you can't read the floor, the help, or the play while dribbling.","cue":"Eyes up the floor, catch it blind.","ch":false},{"n":"Tennis-Ball Drop & Tween","f":"BH","q":1,"l":"Developing","pos":"All","pr":"Slow reactions off the dribble — you can't respond to a live stimulus while handling.","cue":"React — drop, tween, don't watch.","ch":false},{"n":"Tennis-Ball Pound-and-Go Double Cross","f":"BH","q":1,"l":"Developing","pos":"All","pr":"Hands can't fire fast enough to string moves together under pressure.","cue":"Pound, go, snap the double cross.","ch":false},{"n":"2-Ball Pound (sync)","f":"BH","q":1,"l":"Foundational","pos":"All","pr":"Uneven hands — one is weaker, so both balls don't stay even and control breaks.","cue":"Pound hard, same beat, eyes up.","ch":false},{"n":"2-Ball Pound (async)","f":"BH","q":1,"l":"Foundational","pos":"All","pr":"The off-hand can't work on its own beat — it drifts to copy the strong hand.","cue":"Opposite beats — stay even.","ch":false},{"n":"2-Ball Cross (sync)","f":"BH","q":1,"l":"Developing","pos":"All","pr":"The two-handed cross is untimed — one wrist snaps late and a ball rolls off.","cue":"Snap both across, low and tight.","ch":false},{"n":"2-Ball Cross (async)","f":"BH","q":1,"l":"Developing","pos":"All","pr":"You can't cross with one hand while the other keeps working — the brain forces them to syn","cue":"Out of phase — don't let them sync.","ch":false},{"n":"2-Ball Circle Cross","f":"BH","q":1,"l":"Developing","pos":"All","pr":"Control disappears at the edge of your reach — the ball escapes when you extend.","cue":"Wide circle, keep both alive.","ch":false},{"n":"2-Ball Alternating Cross","f":"BH","q":1,"l":"Developing","pos":"All","pr":"You freeze when the pattern changes mid-move — the brain can't switch on the fly.","cue":"Switch the lead hand every rep.","ch":false},{"n":"2-Ball Tween","f":"BH","q":1,"l":"Developing","pos":"All","pr":"You lose a ball in the handoff between two chained moves.","cue":"Through, then across — no fumble.","ch":false},{"n":"2-Ball Behind (sync)","f":"BH","q":1,"l":"Pro","pos":"All","pr":"You can't handle what you can't see — control dies on a blind move.","cue":"Feel it, don't watch it.","ch":false},{"n":"2-Ball Behind (async)","f":"BH","q":1,"l":"Pro","pos":"All","pr":"One hand can't go blind while the other stays live — the hardest independence yet.","cue":"One behind, one alive.","ch":false},{"n":"2-Ball BTB Circle","f":"BH","q":1,"l":"Pro","pos":"All","pr":"A blind move plus reaching wide at once is too much — everything falls apart.","cue":"Wrap it, keep the rhythm.","ch":false},{"n":"2-Ball Disconnected Cross-Behind","f":"BH","q":1,"l":"Pro","pos":"All","pr":"Your hands can't run two totally different moves at the same time.","cue":"Two different moves, same time.","ch":false},{"n":"2-Ball Cross-Behind Circle","f":"BH","q":1,"l":"Pro","pos":"All","pr":"You can't stack multiple elements into one smooth flow.","cue":"Cross, wrap, circle — smooth.","ch":false},{"n":"2-Ball Level-Split: 1 Low / 1 High","f":"BH","q":1,"l":"Pro","pos":"All","pr":"You can't hold two different dribble heights — the low ball drifts up to match.","cue":"Low stays low, high stays high.","ch":false},{"n":"2-Ball Level-Split: In-Legs / Bouncing","f":"BH","q":1,"l":"Pro","pos":"All","pr":"You lose the outside ball the moment you focus on the inside one.","cue":"Inside and outside, both alive.","ch":false},{"n":"2-Ball Double Pound-Tween","f":"BH","q":1,"l":"Pro","pos":"All","pr":"Your rhythm breaks when you rush a quick combo under speed.","cue":"Pound-pound-through, fast.","ch":false},{"n":"2-Ball Juggle","f":"BH","q":1,"l":"Pro","pos":"All","pr":"Your hands can't react and problem-solve on their own without over-thinking.","cue":"Let the hands figure it out.","ch":false},{"n":"2-Ball Juggle-Behind","f":"BH","q":1,"l":"Pro","pos":"All","pr":"The hardest reaction pattern jams your hands up with tension.","cue":"Juggle, wrap, stay loose.","ch":false},{"n":"Float Series","f":"BH","q":1,"l":"Foundational/Developing/Developing/Pro","pos":"Guard","pr":"One-speed robotic handle — you can't change pace or rhythm, so you never freeze the defend","cue":"Let the ball hang — low to high on the float, then fast and grounded o","ch":false},{"n":"Wide Series","f":"BH","q":1,"l":"Foundational/Developing","pos":"All","pr":"The body doesn't match the ball on a change — you cross but stay centered, so the move bea","cue":"Pound it, go super wide — almost out of control — then learn to contro","ch":false},{"n":"Pocket Dribble → Floor Touch","f":"BH","q":1,"l":"Foundational/Developing","pos":"Guard","pr":"The ball rides high and exposed — you can't protect it or load an explosion past a long de","cue":"Live in the pocket, play low — the floor touch is your launch","ch":false},{"n":"Pound Cross & Tween — Sideline to Sideline","f":"BH","q":1,"l":"Foundational/Developing","pos":"Guard","pr":"Slow, upright changes of direction — you stand up on the cross and the defender recovers.","cue":"Turn the hips, push the back leg, ball in the pocket. Quick and low — ","ch":false},{"n":"Pound Wraparound Behind","f":"BH","q":1,"l":"Foundational/Developing","pos":"Guard","pr":"Contact knocks you off your line — a bump kills your momentum and the drive dies.","cue":"No wasted movement — wrap straight out of the contact and keep going f","ch":false},{"n":"Hand-Swiping","f":"BH","q":1,"l":"Foundational/Developing","pos":"Guard","pr":"A defender's active hand digs at the ball and you can't clear it to get past.","cue":"Bent elbow, subtle wrist swipe — clear the hand, use it for leverage, ","ch":false},{"n":"Ale Series","f":"BH","q":1,"l":"Developing/Pro","pos":"Guard","pr":"Combos fall apart at speed — you can string moves in place but not fast, low, and on the m","cue":"Active feet on the pound; grounded + hip-fake on the push-out; play th","ch":false},{"n":"Stunt & Float Combo","f":"BH","q":1,"l":"Pro","pos":"Guard","pr":"You can chain moves but not disguise them — the defender reads the combo coming and times ","cue":"Phase 1 just get active; Phase 2 sell it — hard stunt, then float","ch":false},{"n":"2-Dribble Escape-Back Series","f":"BH","q":1,"l":"Foundational/Developing","pos":"Guard","pr":"You only attack forward — when cut off you can't retreat and re-attack.","cue":"Stay low the whole time. Push off the back leg — that is the burst.","ch":false},{"n":"Tween Burnout","f":"BH","q":1,"l":"All","pos":"All","pr":"No number to measure whether your handle holds up under fatigue and volume.","cue":"Stay low the whole way, stay sharp. Get through it clean — but go 100%","ch":true},{"n":"Mikan Drill","f":"FIN","q":2,"l":"All","pos":"All","pr":"Can't finish clean around the rim with both hands — the foundation of scoring is missing.","cue":"Keep the ball high — soft off the glass, both hands equal","ch":true},{"n":"Net-Tap Layups","f":"FIN","q":2,"l":"Developing","pos":"All","pr":"Layups miss because you commit to the finish too early and can't adjust in the air.","cue":"Get it high, tap high — decide the finish late, not early","ch":false},{"n":"Weak-Hand Backboard Series","f":"FIN","q":2,"l":"Developing","pos":"All","pr":"Weak-hand finishing is a liability — you avoid your off-hand at the rim.","cue":"High on the glass, weak hand — control it, then finish","ch":false},{"n":"P&R Crab floaters","f":"FIN","q":2,"l":"Developing","pos":"Guard","pr":"The defense drops/goes under on the pick-and-roll and you have no answer between paint and","cue":"Soft touch off two feet, on balance — float it over the drop","ch":false},{"n":"Push-Cross Spin Finish","f":"FIN","q":2,"l":"Foundational/Developing","pos":"Guard","pr":"You can't create and finish through a set defender — no move to shake a shot-blocker.","cue":"Create the angle, change speeds, finish wide — away from the block","ch":false},{"n":"Pick-up, finish reverse","f":"FIN","q":2,"l":"Foundational/Developing","pos":"Guard","pr":"A defender cuts you off on your strong side under the rim and you can't finish away from h","cue":"Get to the other side, use the rim as a shield, soft touch","ch":false},{"n":"Finishing Flow","f":"FIN","q":2,"l":"Developing","pos":"Guard / Big","pr":"Your finishes are separate one-offs — you can't chain them or read on the move.","cue":"Higher on the glass, softer the touch — that is the hard part. Make ev","ch":false},{"n":"P&R finishing (3 options)","f":"FIN","q":2,"l":"Developing","pos":"Guard / Big","pr":"You roll into the paint with one plan and the coverage takes it away.","cue":"Roll with a purpose — read the help, finish the coverage they give you","ch":false},{"n":"Side P&R Reject","f":"FIN","q":2,"l":"Developing","pos":"Guard","pr":"You always use the screen, so the defense sits on it and cuts you off.","cue":"Reject it, take the contact, finish through — absorb, do not avoid","ch":false},{"n":"Backboard touches","f":"FIN","q":2,"l":"Developing/Pro","pos":"All","pr":"No explosion or vertical at the rim — length blocks your finish.","cue":"Get up quick, control it, finish high","ch":false},{"n":"Drop Step Series","f":"FIN","q":2,"l":"Foundational/Developing","pos":"Big","pr":"A big with no post footwork — you catch on the block and have no move.","cue":"Pound first. Stay low and attached — good base or nothing works.","ch":false},{"n":"Pro Hop","f":"FIN","q":2,"l":"Foundational/Developing","pos":"Big","pr":"You can't change direction on a help defender coming downhill.","cue":"Read the defender, hop low","ch":false},{"n":"Push Step","f":"FIN","q":2,"l":"Foundational/Developing","pos":"Big","pr":"You get bumped off your line driving middle and lose the finish.","cue":"One-two into the middle. Take contact, keep your line, get leverage.","ch":false},{"n":"Baseline Fade","f":"FIN","q":2,"l":"Foundational/Developing","pos":"Big","pr":"A big with no reliable move going baseline out of the post.","cue":"All touch. Bump version: contact first, then fade with rhythm.","ch":false},{"n":"Drop Step Burnout","f":"FIN","q":2,"l":"Developing","pos":"Big","pr":"Post finishes break down under fatigue and both-side reps.","cue":"Pound first, stay low, finish hard — every one, tired or not","ch":false},{"n":"Form Shooting Progression","f":"SH","q":4,"l":"Foundational/Developing/Pro","pos":"All","pr":"Inconsistent shot mechanics — the form breaks down and misses aren't repeatable.","cue":"Form and arc every rep","ch":false},{"n":"Pick-up Drill","f":"SH","q":4,"l":"Foundational","pos":"Guard","pr":"A slow, disconnected gather — ball and feet aren't synced into the shot, so the shot is la","cue":"Body under the ball, ball moves first, base first","ch":false},{"n":"Footwork Mix-up","f":"SH","q":4,"l":"Developing","pos":"Guard","pr":"You can only shoot off one comfortable footwork — the game rarely gives you that.","cue":"Solve it yourself","ch":false},{"n":"Bad Pass Drill","f":"SH","q":4,"l":"Foundational/Developing","pos":"Guard","pr":"An off-target pass throws off your rhythm and you miss the catch-and-shoot.","cue":"Shoot your normal shot, don't rush","ch":false},{"n":"Real Shooter Series","f":"SH","q":4,"l":"Developing/Developing/Pro","pos":"Guard","pr":"You make shots in warmup but fold under a make-gate with consequences.","cue":"Same shot every time — don't let the score change your form.","ch":false},{"n":"Pin-Down Series","f":"SH","q":4,"l":"Foundational/Developing","pos":"Guard","pr":"You can't read a screen — you take the same shot no matter how the defender plays it.","cue":"Set up your man, feet set, then go fast","ch":false},{"n":"Lift, Drift, Curl, Fade, Transition 3","f":"SH","q":4,"l":"Foundational/Developing","pos":"Guard","pr":"You can only catch-and-shoot from a standstill — you can't shoot moving into a spot.","cue":"Mix the footwork, game speed","ch":false},{"n":"Deep Threes (25 Makes Per Spot)","f":"SH","q":4,"l":"Developing","pos":"Guard","pr":"Your range stops at the line — a defender can crowd you because your deep shot isn't a thr","cue":"Same mechanics, just deeper — do not let the base drift","ch":false},{"n":"1-Minute Spot-Up Threes","f":"SH","q":4,"l":"All","pos":"All","pr":"Slow, low-volume catch-and-shoot from three — you can't get shots off fast enough moving s","cue":"Set and shoot, dont rush the base","ch":true},{"n":"4 Minute Shooting","f":"SH","q":4,"l":"All","pos":"All","pr":"Your make % falls off over a long stretch — you can't sustain consistency once the legs an","cue":"Clear the gate fast, then just shoot and move","ch":true},{"n":"100 Point Drill","f":"SH","q":4,"l":"All","pos":"All","pr":"You score well from your favorite spots but not across the whole floor and every range.","cue":"As many as possible, beat your last","ch":true},{"n":"Star Drill","f":"SH","q":4,"l":"Foundational/Developing","pos":"All","pr":"Your shot dies when you're moving and tired — you can shoot fresh but not off a sprint.","cue":"Game speed, conditioning","ch":false},{"n":"Shooting Excellence","f":"SH","q":4,"l":"Pro","pos":"Guard","pr":"You can't shoot a deep three off movement against a closeout — the highest-value hard shot","cue":"Time the catch, no travel","ch":false},{"n":"5 out of 10","f":"SH","q":4,"l":"Developing/Pro","pos":"Guard","pr":"You shoot fine in plain reps but have no live scoreboard — no swish reward or miss penalty","cue":"Chase perfect — swish it","ch":false},{"n":"Short-roll side pick midrange","f":"SH","q":4,"l":"Developing","pos":"Big","pr":"As the screener you roll and the defense drops — you have no counter in the middle.","cue":"Catch on balance, rise","ch":false},{"n":"Pick-and-pop 3's","f":"SH","q":4,"l":"Developing","pos":"Big","pr":"As a screener you can't stretch the floor — the defense helps off you on the roll.","cue":"Pop with space, set the feet","ch":false},{"n":"1-on-1, Defender on Side","f":"COMP","q":3,"l":"All","pos":"Guard","pr":"You can't beat a live defender off the dribble and hold your line to the rim.","cue":"Punch first, beat him with one move","ch":false},{"n":"3 dribbles, 1-on-1 to 11","f":"COMP","q":3,"l":"All","pos":"Guard","pr":"You over-dribble and can't solve a defender efficiently in live reps.","cue":"Three or fewer — get to a shot","ch":false},{"n":"1 Dribble 1v1","f":"COMP","q":3,"l":"Developing/Pro","pos":"Guard","pr":"You can't score when the defense knows the shot is coming — no counter to a sitting defend","cue":"Get creative — make something happen","ch":false},{"n":"Contested Shooting Series","f":"COMP","q":3,"l":"Developing/Pro","pos":"Guard","pr":"Your shot falls apart with a hand in your face — you can't rise and finish through a close","cue":"Beat the closeout, rise anyway","ch":false},{"n":"Catch-&-Shoot Constraint Game","f":"COMP","q":3,"l":"Pro","pos":"Guard / Wing","pr":"You can't knock down catch-and-shoots on the move under a live contest with the game on th","cue":"Move to get open, ready on every catch, beat the closeout","ch":false}];
+
+function val(id){var el=document.getElementById(id);return el?(el.value||'').trim():''}
+function brief(){
+  var loop=['perceive','decide','prepare','execute','focus'].map(function(k){
+    var v=val('lp_'+k); return v?('  '+k.toUpperCase()+': '+v):null}).filter(Boolean).join('\n');
+  return [
+    'PLAYER: '+val('name')+' · age '+val('age')+' · '+val('height')+' · '+val('pos')+' · level '+val('level'),
+    'WHY: '+val('why'),
+    'BURNOUT RISK: '+val('burnout'),
+    'PROBLEM AS STATED: '+val('problem'),
+    'LOOP (backwards):\n'+loop,
+    'ROOT (coach): '+(val('root')||'(let TTW call it)'),
+    '3 FOCUSES: '+[val('f1'),val('f2'),val('f3')].filter(Boolean).join(' · '),
+    'LOGISTICS: '+val('mins')+' min work · '+val('players')+' · '+val('perweek')+'x/week · equip: '+val('equip')+' · limits: '+(val('limits')||'none'),
+    'BASELINE / SURVIVAL TEST: '+val('baseline')
+  ].join('\n');
+}
+function copyBrief(){navigator.clipboard.writeText(brief()).then(function(){alert('Intake brief copied.')})}
+
+var SYS = "You are the TTW (Toughest Team Wins) diagnostician — coach Gianni Ferentinos's basketball workout engine. You think in the TTW Constitution and speak in his voice: direct, no fluff, no corporate tone.\n\n"
++ "STEP 1 — Diagnose the ROOT by walking the Loop BACKWARDS. A 'no/shaky' at a step names it: PERCEIVE=a reads problem; DECIDE=a decisions problem; PREPARE=base/footwork before the catch; EXECUTE=mechanics; FOCUS=a finish-line/will problem. Two stated problems usually share ONE root. If the coach named a root, use it.\n\n"
++ "STEP 2 — Build a base-first Q1-Q4 session that ATTACKS the root and hits all 3 focuses each quarter. Rules: (1) pull ONLY from the DRILL LIBRARY below — never invent drills; (2) position-filter — NEVER give a guard/wing a Big-only drill (pos must include their position or 'All'); (3) respect Level as an entry floor (don't exceed the player's level unless it's a TTW Challenge or Competition); (4) SOLO default — the coach can rebound/feed/defend, so 'solo' is fine; do not require extra players unless they said a partner/group is there; (5) time budget by ratio of the stated work minutes — Q1 Handle&Brain ~27%, Q2 Finish&Contact ~20%, Halftime ~5% (one cue), Q3 Live/Compete ~22%, Q4 Shooting-under-fatigue ~31%; (6) Survival Test — log a FRESH baseline in Q1 and RE-TEST it tired in Q4; (7) at most ONE baseline/challenge per quarter; (8) warm the shot before live shooting; (9) every drill must pass the Gate: it solves a real problem and it transfers.\n\n"
++ "OUTPUT — be concise, no preamble. Use EXACTLY this line format:\n"
++ "ROOT: <one line>\n"
++ "WHY: <one line in constitution terms>\n"
++ "Q1 Handle & Brain (~N min): then one line per drill as 'DrillName — reps — 6-word why'\n"
++ "Q2 Finish & Contact (~N min): ...\n"
++ "Halftime (~N min): <one cue>\n"
++ "Q3 Live / Compete (~N min): ...\n"
++ "Q4 Shooting Under Fatigue (~N min): ... and end with the Survival Test re-test line\n"
++ "3-4 drills per quarter max. Keep every line short.\n\n"
++ "DRILL LIBRARY (n=name, f=focus BH/FIN/SH/COMP, q=quarter, l=level, pos=position, pr=problem it solves, cue, ch=is a TTW Challenge):\n"
++ JSON.stringify(LIB);
+
+async function build(){
+  var btn=document.getElementById('buildBtn'), out=document.getElementById('out');
+  btn.disabled=true; btn.innerHTML='<span class="spin"></span>Diagnosing & building…';
+  out.innerHTML='';
+  try{
+    var res=await fetch("/.netlify/functions/build",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({prompt:SYS+"\n\nPLAYER INTAKE:\n"+brief()})
+    });
+    var data=await res.json();
+    if(data.error) throw new Error(data.error);
+    var text=(data.text||'').trim();
+    if(!text) throw new Error('Empty response');
+    render(text);
+  }catch(e){
+    out.innerHTML='<div class="err"><b>Couldn\'t reach the model.</b> Make sure the site is deployed WITH the function and AI features are on in your Netlify account (the AI Gateway needs one production deploy to activate). You can also hit <b>Copy the brief</b> and paste it into any AI.<br><br><span style="opacity:.7">'+(e.message||e)+'</span></div>';
+  }finally{ btn.disabled=false; btn.innerHTML='Build the workout →'; }
+}
+
+function render(text){
+  var name=val('name')||'Player';
+  var lines=text.split('\n').filter(function(l){return l.trim()});
+  var html='<div class="out-card"><div class="out-head"><div class="k">TTW Session · '+name+'</div><h3>The Read → The Build</h3></div><div class="out-body">';
+  lines.forEach(function(l){
+    l=l.trim();
+    var m=l.match(/^(Q[1-4]|Halftime|HALF)\b/i);
+    if(/^ROOT:/i.test(l)) html+='<div class="wline root">'+esc(l)+'</div>';
+    else if(/^WHY:/i.test(l)) html+='<div class="wline why">'+esc(l)+'</div>';
+    else if(m){ var q=m[1].toUpperCase(); html+='<div class="wline qh '+q+'">'+esc(l)+'</div>'; }
+    else html+='<div class="wline">'+esc(l)+'</div>';
+  });
+  html+='</div></div>';
+  document.getElementById('out').innerHTML=html;
+  document.getElementById('out').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+</body>
+</html>
